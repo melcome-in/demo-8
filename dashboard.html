@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>Dashboard · Ethan & Olivia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Italiana&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<style>
+:root{
+  --bg:#f7f2f9;--bg2:#efe7f4;--bg3:#e4d8ee;
+  --maroon:#9a7fae;--plum:#3a2f45;--gold:#b08a5b;--gold2:#d8bf8f;
+  --muted:#6b5a6f;--card:#fff;--text:#3f3548;
+  --border:rgba(176,138,91,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100vh;background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif;font-size:17px;-webkit-font-smoothing:antialiased}
+.kasavu{height:10px;background:linear-gradient(var(--gold2),var(--gold2)) 0 0/100% 4px no-repeat,linear-gradient(var(--gold),var(--gold)) 0 7px/100% 1px no-repeat}
+
+/* ── LOGIN ── */
+#loginScreen{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 30%,#fff,var(--bg) 60%,var(--bg3));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center}
+.login-amp{font-family:'Pinyon Script',cursive;font-size:44px;color:var(--gold);line-height:1;margin-bottom:6px}
+.login-title{font-family:'Italiana',serif;font-size:36px;margin-bottom:6px}
+.login-sub{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.45em;color:var(--gold);margin-bottom:40px}
+.login-input{width:100%;max-width:320px;padding:14px 18px;border:1.5px solid var(--border);border-radius:999px;background:var(--card);font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);outline:none;text-align:center;letter-spacing:.15em;margin-bottom:14px}
+.login-input:focus{border-color:var(--gold)}
+.login-btn{width:100%;max-width:320px;padding:15px;background:var(--plum);color:var(--gold2);border:none;border-radius:999px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.35em;cursor:pointer}
+.login-err{color:var(--maroon);font-size:15px;margin-top:10px;font-style:italic;min-height:20px}
+
+/* ── MAIN ── */
+#app{display:none;padding:0 0 60px;max-width:760px;margin:0 auto}
+.top-bar{background:var(--plum);padding:20px 22px 16px;display:flex;align-items:center;justify-content:space-between}
+.top-bar-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.4em;color:var(--gold2)}
+.top-bar-names{font-family:'Italiana',serif;font-size:24px;color:#fff}
+.logout-btn{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.25em;color:rgba(216,191,143,.75);background:none;border:1px solid rgba(216,191,143,.35);border-radius:999px;cursor:pointer;padding:7px 12px}
+
+/* ── STATS ── */
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 16px 8px}
+@media(min-width:620px){.stats-row{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 14px;text-align:center;box-shadow:0 6px 20px -14px rgba(58,47,69,.4)}
+.stat-num{font-family:'Italiana',serif;font-size:38px;color:var(--plum);line-height:1}
+.stat-label{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.25em;color:var(--muted);margin-top:8px}
+
+/* ── SECTION ── */
+.section{margin:10px 16px 0;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.section-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.section-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.35em;color:var(--gold)}
+.section-body{padding:16px 18px}
+
+/* ── LINK GEN ── */
+.link-row{display:flex;gap:8px;margin-bottom:10px}
+.link-input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text);outline:none}
+.link-input:focus{border-color:var(--gold)}
+.gen-btn{padding:12px 16px;background:var(--plum);color:var(--gold2);border:none;border-radius:12px;font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:.2em;cursor:pointer;white-space:nowrap}
+.link-out{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);word-break:break-all;min-height:46px;margin-bottom:10px;line-height:1.5;display:none}
+.link-actions{display:flex;gap:8px}
+.link-act-btn{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:999px;background:transparent;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.2em;color:var(--plum);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.link-act-btn:active{background:var(--bg2)}
+
+/* ── FILTER ── */
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{padding:8px 14px;border:1.5px solid var(--border);border-radius:999px;background:transparent;font-family:'Cinzel',serif;font-size:8px;letter-spacing:.2em;color:var(--muted);cursor:pointer}
+.filter-btn.active{background:var(--plum);color:var(--gold2);border-color:var(--plum)}
+
+/* ── RSVP LIST ── */
+.rsvp-card{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}
+.rsvp-name{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;color:var(--text);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rsvp-badge{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:.2em;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.rsvp-badge.yes{background:rgba(154,127,174,.15);color:#6f5885}
+.rsvp-badge.no{background:rgba(107,90,111,.12);color:var(--muted)}
+.rsvp-events{font-size:15px;color:var(--muted);font-style:italic;line-height:1.7;margin-bottom:4px}
+.rsvp-guests{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.15em;color:var(--gold);margin-bottom:4px}
+.rsvp-time{font-family:'Cinzel',serif;font-size:7px;letter-spacing:.15em;color:rgba(107,90,111,.6);margin-top:6px}
+.no-rsvp{text-align:center;padding:30px 0;font-style:italic;color:var(--muted)}
+
+/* ── EXPORT ── */
+.export-btn{width:100%;padding:13px;background:transparent;border:1.5px solid var(--border);border-radius:999px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:.3em;color:var(--plum);cursor:pointer;margin-top:4px}
+.export-btn:active{background:var(--bg2)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--plum);color:var(--gold2);padding:11px 22px;border-radius:999px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.2em;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── LIVE DOT ── */
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4caf50;display:inline-block;margin-right:6px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.divider{height:1px;background:var(--border);margin:0 16px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-amp">E &amp; O</div>
+  <div class="login-title">Ethan & Olivia</div>
+  <div class="login-sub">DASHBOARD · FEBRUARY 2027</div>
+  <input class="login-input" id="pwInput" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+  <button class="login-btn" onclick="doLogin()">ENTER</button>
+  <div class="login-err" id="loginErr"></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <div class="top-bar">
+    <div>
+      <div class="top-bar-title">WEDDING DASHBOARD</div>
+      <div class="top-bar-names">Ethan & Olivia</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">LOGOUT</button>
+  </div>
+  <div class="kasavu"></div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">—</div>
+      <div class="stat-label">TOTAL RSVPs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statAttending">—</div>
+      <div class="stat-label">ATTENDING</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statGuests">—</div>
+      <div class="stat-label">TOTAL GUESTS</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="statDeclined">—</div>
+      <div class="stat-label">NOT ATTENDING</div>
+    </div>
+  </div>
+
+  <!-- PERSONALISED LINK -->
+  <div class="section" style="margin-top:16px">
+    <div class="section-head">
+      <span class="section-title">✦ PERSONALISED LINK</span>
+    </div>
+    <div class="section-body">
+      <div class="link-row">
+        <input class="link-input" id="guestNameInput" type="text" placeholder="Guest name…" oninput="generateLink()"/>
+        <button class="gen-btn" onclick="generateLink()">GENERATE</button>
+      </div>
+      <div class="link-out" id="linkOut"></div>
+      <div class="link-actions" id="linkActions" style="display:none">
+        <button class="link-act-btn" onclick="copyLink()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          COPY
+        </button>
+        <button class="link-act-btn" onclick="whatsappLink()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSVP LIST -->
+  <div class="section" style="margin-top:12px">
+    <div class="section-head">
+      <span class="section-title"><span class="live-dot"></span>RSVP RESPONSES</span>
+      <button class="export-btn" style="width:auto;padding:7px 14px;margin:0;font-size:8px" onclick="exportCSV()">EXPORT CSV</button>
+    </div>
+    <div class="section-body" style="padding-bottom:8px">
+
+      <!-- Filter -->
+      <div class="filter-row">
+        <button class="filter-btn active" data-ev="all" onclick="setFilter(this)">ALL</button>
+        <button class="filter-btn" data-ev="Ceremony" onclick="setFilter(this)">CEREMONY</button>
+        <button class="filter-btn" data-ev="Reception" onclick="setFilter(this)">RECEPTION</button>
+      </div>
+
+      <div id="rsvpList"><div class="no-rsvp">Loading…</div></div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────────────────
+const PASSWORD  = 'ethanolivia2027';
+// Guest links point at the invitation in the same folder as this dashboard.
+const BASE_URL  = location.href.split('#')[0].split('?')[0].replace(/dashboard\.html$/,'');
+const RSVP_PATH = 'demo-ethan-olivia/rsvp';
+
+const FB_CFG = {
+  apiKey:atob("QUl6YVN5ODQxZnZ4VmwxS2VIT3JvNldLSjcybzIyaXp1Q3BKLWI0"),
+  authDomain:"yaseen-jumana-wedding.firebaseapp.com",
+  databaseURL:"https://yaseen-jumana-wedding-default-rtdb.firebaseio.com",
+  projectId:"yaseen-jumana-wedding",
+  storageBucket:"yaseen-jumana-wedding.firebasestorage.app",
+  messagingSenderId:"355557621111",
+  appId:"1:355557621111:web:d0b78c34bfe5a53b69f572"
+};
+
+// ── STATE ────────────────────────────────────────────────────────────────
+let db = null;
+let allRsvps = [];
+let currentFilter = 'all';
+let currentLink = '';
+
+// ── LOGIN ────────────────────────────────────────────────────────────────
+function doLogin(){
+  const val = document.getElementById('pwInput').value.trim();
+  if(val === PASSWORD){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    initFirebase();
+  } else {
+    document.getElementById('loginErr').textContent = 'Incorrect password';
+    document.getElementById('pwInput').value = '';
+  }
+}
+
+function doLogout(){
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('pwInput').value = '';
+  document.getElementById('loginErr').textContent = '';
+}
+
+// ── FIREBASE ─────────────────────────────────────────────────────────────
+function initFirebase(){
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(FB_CFG);
+    db = firebase.database();
+    listenRsvp();
+  } catch(e){ console.error(e); }
+}
+
+function listenRsvp(){
+  db.ref(RSVP_PATH).on('value', snap => {
+    allRsvps = [];
+    snap.forEach(child => {
+      allRsvps.push({ key: child.key, ...child.val() });
+    });
+    // newest first
+    allRsvps.sort((a,b) => (b.ts||0)-(a.ts||0));
+    updateStats();
+    renderList();
+  });
+}
+
+// ── STATS ────────────────────────────────────────────────────────────────
+function updateStats(){
+  const attending = allRsvps.filter(r=>r.attending);
+  const declined  = allRsvps.filter(r=>!r.attending);
+  const totalGuests = attending.reduce((s,r)=>s+(r.totalMembers||r.members||1),0);
+  document.getElementById('statTotal').textContent    = allRsvps.length;
+  document.getElementById('statAttending').textContent = attending.length;
+  document.getElementById('statGuests').textContent   = totalGuests;
+  document.getElementById('statDeclined').textContent  = declined.length;
+}
+
+// ── FILTER ───────────────────────────────────────────────────────────────
+function setFilter(btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = btn.dataset.ev;
+  renderList();
+}
+
+// ── RENDER LIST ──────────────────────────────────────────────────────────
+function renderList(){
+  const list = document.getElementById('rsvpList');
+  let data = allRsvps;
+
+  if(currentFilter !== 'all'){
+    data = allRsvps.filter(r => r.attending && r.events && r.events.includes(currentFilter));
+  }
+
+  if(!data.length){
+    list.innerHTML = '<div class="no-rsvp">No responses yet ✦</div>';
+    return;
+  }
+
+  list.innerHTML = data.map(r => {
+    const evDetail = r.eventsDetail || {};
+    const evLines = (r.events||[]).map(ev => {
+      const n = evDetail[ev];
+      return ev + (n ? ' · ' + n + ' guest' + (n>1?'s':'') : '');
+    }).join('<br>');
+    const total = r.totalMembers || r.members || 1;
+    return `<div class="rsvp-card">
+      <div class="rsvp-name">
+        <span>${r.name||'—'}</span>
+        <span class="rsvp-badge ${r.attending?'yes':'no'}">${r.attending?'ATTENDING':'DECLINED'}</span>
+      </div>
+      ${r.attending && evLines ? `<div class="rsvp-events">${evLines}</div>` : ''}
+      ${r.attending ? `<div class="rsvp-guests">${total} GUEST${total>1?'S':''} TOTAL</div>` : ''}
+      <div class="rsvp-time">${r.time||''}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── PERSONALISED LINK ────────────────────────────────────────────────────
+function generateLink(){
+  const name = document.getElementById('guestNameInput').value.trim();
+  const out   = document.getElementById('linkOut');
+  const acts  = document.getElementById('linkActions');
+  if(!name){ out.style.display='none'; acts.style.display='none'; currentLink=''; return; }
+  currentLink = BASE_URL + '?guest=' + encodeURIComponent(name);
+  out.textContent = currentLink;
+  out.style.display = 'block';
+  acts.style.display = 'flex';
+}
+
+function copyLink(){
+  if(!currentLink) return;
+  navigator.clipboard.writeText(currentLink).then(()=>showToast('LINK COPIED ✦')).catch(()=>{
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = currentLink; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('LINK COPIED ✦');
+  });
+}
+
+function whatsappLink(){
+  if(!currentLink) return;
+  const name = document.getElementById('guestNameInput').value.trim();
+  const msg = encodeURIComponent('Dear ' + name + ',\n\nYou are warmly invited to the wedding of Ethan & Olivia — 14 February 2027.\n\nOpen your personalised invitation here:\n' + currentLink);
+  window.open('https://wa.me/?text=' + msg, '_blank');
+}
+
+// ── EXPORT CSV ───────────────────────────────────────────────────────────
+function exportCSV(){
+  if(!allRsvps.length){ showToast('NO DATA YET'); return; }
+  const headers = ['Name','Attending','Events','Total Guests','Time'];
+  const rows = allRsvps.map(r => [
+    '"'+(r.name||'').replace(/"/g,'""')+'"',
+    r.attending ? 'Yes' : 'No',
+    '"'+((r.events||[]).join(', '))+'"',
+    r.totalMembers||r.members||1,
+    '"'+(r.time||'')+'"'
+  ].join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'ethan-olivia-rsvp.csv';
+  a.click();
+  showToast('CSV DOWNLOADED');
+}
+
+// ── TOAST ────────────────────────────────────────────────────────────────
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>

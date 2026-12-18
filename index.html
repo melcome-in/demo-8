@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#f7f2f9"/>
+<title>Ethan & Olivia — February 2027</title>
+<meta name="description" content="Ethan Alexander & Olivia Rose invite you to their wedding — 14 February 2027, Royal Convention Centre, Malappuram, Kerala."/>
+<meta property="og:title" content="Ethan & Olivia — Wedding Invitation" />
+<meta property="og:description" content="14 February 2027 · Royal Convention Centre, Malappuram, Kerala — You are warmly invited." />
+<meta property="og:image" content="og-thumb.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="og-thumb.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%233a2f45'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='26' fill='%23d8bf8f'%3EE%26O%3C/text%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital@1&family=Cinzel:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- STICKY MONOGRAM -->
+<div id="mono-badge" aria-hidden="true">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <circle cx="50" cy="50" r="48" fill="#3a2f45" stroke="rgba(216,191,143,.5)" stroke-width="1"/>
+    <text x="31" y="62" text-anchor="middle" font-family="Italiana, serif" font-size="34" fill="#d8bf8f">E</text>
+    <text x="50" y="62" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="18" fill="rgba(216,191,143,.7)">&amp;</text>
+    <text x="70" y="62" text-anchor="middle" font-family="Italiana, serif" font-size="34" fill="#d8bf8f">O</text>
+  </svg>
+</div>
+
+<!-- QUICK NAV (tablet / desktop) -->
+<nav id="quickNav" aria-label="Sections">
+  <a href="#sec-couple">Couple</a>
+  <a href="#sec-moments">Moments</a>
+  <a href="#sec-events">Events</a>
+  <a href="#sec-rsvp">RSVP</a>
+  <a href="#sec-wishes">Wishes</a>
+</nav>
+
+<!-- BGM -->
+<audio id="bgm" loop preload="auto" src="assets/audio/demo-ambient.mp3"></audio>
+<button id="bgmToggle" type="button" aria-label="Toggle music">♪</button>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="landing-photo" style="background-image:url('https://images.unsplash.com/photo-1788550439605-8793f4c528d4?auto=format&fit=crop&w=1600&q=70')"></div>
+  <div class="landing-veil"></div>
+  <div class="petal-field" id="landingPetals" aria-hidden="true"></div>
+  <div class="ornament tl"></div>
+  <div class="ornament tr"></div>
+  <div class="ornament bl"></div>
+  <div class="ornament br"></div>
+  <div class="landing-inner">
+    <div class="landing-stamp">THE WEDDING OF · FEBRUARY 2027</div>
+    <svg class="landing-mono" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="95" fill="rgba(255,255,255,.55)" stroke="rgba(176,138,91,.55)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(176,138,91,.25)" stroke-width=".8" stroke-dasharray="2 4"/>
+      <text x="60" y="122" text-anchor="middle" font-family="Italiana, serif" font-size="74" fill="#3a2f45">E</text>
+      <text x="100" y="118" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-size="34" fill="#b08a5b">&amp;</text>
+      <text x="141" y="122" text-anchor="middle" font-family="Italiana, serif" font-size="74" fill="#3a2f45">O</text>
+      <text x="100" y="152" text-anchor="middle" font-family="Cinzel, serif" font-size="9" fill="#b08a5b" letter-spacing="4">14 · 02 · 2027</text>
+    </svg>
+    <div class="landing-greet">— TOGETHER WITH THEIR FAMILIES —</div>
+    <div class="landing-guest" id="landingGuest"></div>
+    <h1 class="landing-names">Ethan<span class="amp">&amp;</span>Olivia</h1>
+    <p class="landing-tagline">A love story, a promise, and the beginning of forever.</p>
+    <div class="landing-date">14 FEBRUARY 2027</div>
+    <div class="landing-divider"><span></span><div class="dot"></div><span></span></div>
+    <button class="enter-btn" onclick="openInvite()">
+      OPEN THE INVITATION
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="landing-venue">ROYAL CONVENTION CENTRE · MALAPPURAM</div>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- SWIPE DOWN HINT -->
+<div id="swipe-hint" aria-hidden="true">
+  <span class="sh-text">SCROLL TO EXPLORE</span>
+  <svg class="sh-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+</div>
+
+<!-- INVITE -->
+<section class="sec invite" id="sec-invite">
+  <!-- Background image slot — admin only (as in the original) -->
+  <div class="invite-bg-slot" data-slot="invite_bg"><img class="slot-img" id="inviteBgImg" alt=""></div>
+  <button id="inviteBgPlusBtn" class="no-pdf" title="Set background">+</button>
+  <button id="inviteBgDelBtn" class="no-pdf" title="Remove background">🗑</button>
+
+  <div class="invite-grid wrap reveal">
+    <div class="invite-photo">
+      <div class="ph" data-slot="invite_photo">
+        <img class="slot-img" src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=75" alt="" loading="eager" onerror="this.remove()">
+        <div class="img-slot-add" onclick="pickImage('invite_photo')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+      </div>
+      <div class="tag">SAVE THE DATE</div>
+    </div>
+    <div class="invite-copy">
+      <span class="eyebrow">— THE PLEASURE OF YOUR COMPANY —</span>
+      <div class="invite-personal" id="invitePersonal"></div>
+      <h2 class="invite-names">Ethan<span class="amp">&amp;</span>Olivia</h2>
+      <div class="invite-body">
+        <p><span class="accent">WITH JOYFUL HEARTS AND THE LOVE OF OUR FAMILIES</span></p>
+        <p>Ethan Alexander &amp; Olivia Rose invite you to share in the celebration of their marriage.</p>
+        <p>Join us as we exchange our vows and raise a glass to the adventure that lies ahead.</p>
+      </div>
+      <div class="invite-meta">
+        <span>14 FEBRUARY 2027</span>
+        <span>MALAPPURAM, KERALA</span>
+      </div>
+      <div class="divider"><span></span><div class="dot"></div><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DATE + COUNTDOWN -->
+<section class="sec date-sec" id="sec-date">
+  <div class="date-ribbon"><div>14 FEBRUARY 2027 &nbsp;·&nbsp; WEDDING CEREMONY</div></div>
+  <div class="kasavu" style="position:relative;z-index:2"></div>
+  <div class="bgphoto"><img src="https://images.unsplash.com/photo-1600096194735-ec70b8463112?auto=format&fit=crop&w=1600&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div class="bgshade"></div>
+  <div class="inner reveal">
+    <div class="date-big">
+      <div><div class="n">14</div><div class="l">DAY</div></div>
+      <div class="sep"></div>
+      <div><div class="n">FEB</div><div class="l">MONTH</div></div>
+      <div class="sep"></div>
+      <div><div class="n">2027</div><div class="l">YEAR</div></div>
+    </div>
+    <div id="countdownWrap">
+      <div id="cdHeading">— UNTIL WE SAY I DO —</div>
+      <div id="cdTimer">
+        <div class="cd-card"><div id="cd-days" class="cd-num">—</div><div class="cd-lbl">DAYS</div></div>
+        <div class="cd-card"><div id="cd-hours" class="cd-num">—</div><div class="cd-lbl">HOURS</div></div>
+        <div class="cd-card"><div id="cd-mins" class="cd-num">—</div><div class="cd-lbl">MINUTES</div></div>
+        <div class="cd-card"><div id="cd-secs" class="cd-num">—</div><div class="cd-lbl">SECONDS</div></div>
+      </div>
+      <div id="cdDoneMsg">Today we say I do ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- THE COUPLE -->
+<section class="sec couple" id="sec-couple">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— MEET THE COUPLE —</span>
+    <h2 class="section-title">Written in the Stars</h2>
+    <p class="lede">Two hearts, two families and one beautiful promise — this is where our forever begins.</p>
+
+    <div class="couple-grid">
+      <!-- GROOM -->
+      <div class="person">
+        <div class="ph" data-slot="groom_photo">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1606216769783-a7dbe227a17f?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" onerror="this.remove()">
+          <div class="img-slot-add" onclick="pickImage('groom_photo')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+        </div>
+        <div class="person-role">THE GROOM</div>
+        <div class="person-name">Ethan Alexander</div>
+        <div class="person-detail">
+          Son of<br><span data-text-key="groom_parents_line">Daniel Alexander &amp; Sophia Alexander</span>
+        </div>
+      </div>
+
+      <div class="couple-amp" aria-hidden="true"><span>&amp;</span></div>
+
+      <!-- BRIDE -->
+      <div class="person">
+        <div class="ph" data-slot="bride_photo">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1529635322560-e767888a1583?auto=format&fit=crop&w=700&q=75" alt="" loading="lazy" onerror="this.remove()">
+          <div class="img-slot-add" onclick="pickImage('bride_photo')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+        </div>
+        <div class="person-role">THE BRIDE</div>
+        <div class="person-name">Olivia Rose</div>
+        <div class="person-detail">
+          Daughter of<br><span data-text-key="bride_parents_line">William Rose &amp; Charlotte Rose</span>
+        </div>
+      </div>
+    </div>
+    <div class="divider"><span></span><div class="dot"></div><span></span></div>
+  </div>
+</section>
+
+<!-- FAMILIES — GROOM FIRST -->
+<section class="sec families" id="sec-families">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— WITH THEIR FAMILIES —</span>
+    <h2 class="section-title">Two Families, One Celebration</h2>
+    <div class="family-grid">
+
+      <!-- GROOM SIDE -->
+      <div class="family-card">
+        <div class="kasavu"></div>
+        <div class="family-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+        <div class="family-card-name">The Alexander Family</div>
+        <div class="family-card-role"><span data-text-key="groom_role">Family of the Groom</span></div>
+        <div class="family-detail">
+          <strong>FATHER</strong>
+          <span data-text-key="groom_father">Daniel Alexander</span>
+          <strong>MOTHER</strong>
+          <span data-text-key="groom_mother">Sophia Alexander</span>
+        </div>
+      </div>
+
+      <!-- BRIDE SIDE -->
+      <div class="family-card">
+        <div class="kasavu"></div>
+        <div class="family-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+        <div class="family-card-name">The Rose Family</div>
+        <div class="family-card-role"><span data-text-key="bride_role">Family of the Bride</span></div>
+        <div class="family-detail">
+          <strong>FATHER</strong>
+          <span data-text-key="bride_father">William Rose</span>
+          <strong>MOTHER</strong>
+          <span data-text-key="bride_mother">Charlotte Rose</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS (gallery) -->
+<section class="sec gallery" id="sec-moments">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— OUR STORY IN FRAMES —</span>
+    <h2 class="section-title">Moments We Treasure</h2>
+    <p class="lede">Snapshots of laughter, love and all the little moments that brought us here.</p>
+
+    <div class="gallery-frame">
+      <div class="carousel-wrap" tabindex="0" aria-label="Photo gallery">
+        <div class="carousel-track" id="galleryTrack">
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_1">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1665493527055-309554031575?auto=format&fit=crop&w=1000&q=74" alt="" loading="eager" onerror="this.remove()">
+            <figcaption>Before the altar, a promise for life</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_1')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_2">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1606216794079-73f85bbd57d5?auto=format&fit=crop&w=1000&q=74" alt="" loading="lazy" onerror="this.remove()">
+            <figcaption>Wrapped in love, beneath the veil</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_2')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_3">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1596457221755-b96bc3a6df18?auto=format&fit=crop&w=1000&q=74" alt="" loading="lazy" onerror="this.remove()">
+            <figcaption>Dancing into forever</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_3')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_4">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1768587732215-7630a6d1c057?auto=format&fit=crop&w=1000&q=74" alt="" loading="lazy" onerror="this.remove()">
+            <figcaption>Two rings, one sacred vow</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_4')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_5">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1758810413382-6a359e486365?auto=format&fit=crop&w=1000&q=74" alt="" loading="lazy" onerror="this.remove()">
+            <figcaption>Showered in joy as husband and wife</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_5')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+          <div class="carousel-slide"><figure class="carousel-img ph" data-slot="gallery_6">
+            <img class="slot-img" src="https://images.unsplash.com/photo-1648154164366-d067faecdc51?auto=format&fit=crop&w=1000&q=74" alt="" loading="lazy" onerror="this.remove()">
+            <figcaption>Every road leads back to you</figcaption>
+            <div class="img-slot-add" onclick="pickImage('gallery_6')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          </figure></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-arrow" type="button" onclick="galPrev()" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="carousel-dots" id="galDots"><button class="cdot active" type="button" onclick="galGoTo(0)" aria-label="Photo 1"></button><button class="cdot" type="button" onclick="galGoTo(1)" aria-label="Photo 2"></button><button class="cdot" type="button" onclick="galGoTo(2)" aria-label="Photo 3"></button><button class="cdot" type="button" onclick="galGoTo(3)" aria-label="Photo 4"></button><button class="cdot" type="button" onclick="galGoTo(4)" aria-label="Photo 5"></button><button class="cdot" type="button" onclick="galGoTo(5)" aria-label="Photo 6"></button></div>
+      <button class="carousel-arrow" type="button" onclick="galNext()" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div id="galCount">01 / 06</div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec details" id="sec-events">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— THE BIG DAY —</span>
+    <h2 class="section-title">When &amp; Where</h2>
+    <p class="lede">One unforgettable day — a heartfelt ceremony followed by an evening of celebration.</p>
+
+    <div class="events-grid">
+      <!-- EVENT 01 — WEDDING CEREMONY -->
+      <div class="event-card">
+        <div class="ph" data-slot="event_1">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1779900253528-2ad774dffe88?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" onerror="this.remove()">
+          <div class="img-slot-add" onclick="pickImage('event_1')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          <div class="event-head"><div class="event-num">01</div><div class="event-title">WEDDING CEREMONY</div></div>
+        </div>
+        <div class="event-body">
+          <div class="event-row">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div class="row-body"><div class="row-label">DATE &amp; TIME</div><div class="row-value">Sunday, 14 February 2027</div><div class="row-sub">11:00 AM</div></div>
+          </div>
+          <div class="event-row">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="row-body"><div class="row-label">VENUE</div><div class="row-value">Royal Convention Centre</div><div class="row-sub">Malappuram, Kerala</div></div>
+          </div>
+          <div class="event-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Convention+Centre%2C+Malappuram%2C+Kerala" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>DIRECTIONS</a>
+            <button class="btn btn-ghost" onclick="addToCal('Wedding Ceremony — Ethan &amp; Olivia','2027-02-14T11:00','2027-02-14T12:00','Royal Convention Centre, Malappuram, Kerala')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENT 02 — RECEPTION -->
+      <div class="event-card">
+        <div class="ph" data-slot="event_2">
+          <img class="slot-img" src="https://images.unsplash.com/photo-1780337092493-cb54156c9546?auto=format&fit=crop&w=1000&q=72" alt="" loading="lazy" onerror="this.remove()">
+          <div class="img-slot-add" onclick="pickImage('event_2')"><div class="plus">+</div><span>CHANGE PHOTO</span></div>
+          <div class="event-head"><div class="event-num">02</div><div class="event-title">RECEPTION</div></div>
+        </div>
+        <div class="event-body">
+          <div class="event-row">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div class="row-body"><div class="row-label">DATE &amp; TIME</div><div class="row-value">Sunday, 14 February 2027</div><div class="row-sub">6:30 PM</div></div>
+          </div>
+          <div class="event-row">
+            <div class="row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="row-body"><div class="row-label">VENUE</div><div class="row-value">Royal Convention Centre</div><div class="row-sub">Malappuram, Kerala</div></div>
+          </div>
+          <div class="event-actions">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Convention+Centre%2C+Malappuram%2C+Kerala" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>DIRECTIONS</a>
+            <button class="btn btn-ghost" onclick="addToCal('Reception — Ethan &amp; Olivia','2027-02-14T18:30','2027-02-14T19:30','Royal Convention Centre, Malappuram, Kerala')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>CALENDAR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLESSING -->
+<section class="sec blessing" id="sec-blessing">
+  <div class="bgphoto"><img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1600&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+  <div class="bgshade"></div>
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— A TOAST TO FOREVER —</span>
+    <div class="verse-block">
+      <span class="verse-mark">“</span>
+      <div class="verse-text">Here’s to a love that grows deeper with every sunrise, a home built on laughter and kindness, and a lifetime of adventures, side by side.</div>
+      <div class="verse-ref">WITH LOVE &amp; BEST WISHES</div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="sec rsvp" id="sec-rsvp">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— RSVP —</span>
+    <h2 class="section-title">Will You Join Us?</h2>
+    <p class="rsvp-copy">Kindly let us know if you can make it — your presence would make our day complete.</p>
+    <div class="rsvp-greet" id="rsvpGreet"></div>
+    <div class="rsvp-form" id="rsvpForm">
+      <h3>RSVP</h3>
+      <div class="note">Just a few quick details ✦</div>
+      <div class="field">
+        <label class="field-label"><span class="num">1</span>WILL YOU BE ATTENDING?</label>
+        <div class="rsvp-attend-toggle">
+          <button type="button" class="toggle-btn active" id="attendYes" onclick="setAttending(true)">YES, I'LL BE THERE</button>
+          <button type="button" class="toggle-btn" id="attendNo" onclick="setAttending(false)">SADLY, I CAN'T</button>
+        </div>
+      </div>
+      <div id="fullForm">
+        <div class="field" id="nameField">
+          <label class="field-label" for="guestNameInput"><span class="num">2</span>YOUR NAME</label>
+          <input type="text" class="input" id="guestNameInput" placeholder="Your full name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="field-label"><span class="num">3</span>WHICH EVENTS WILL YOU ATTEND?</label>
+          <p class="field-hint">Tap an event, then tell us how many will be joining.</p>
+          <div class="event-pick" data-ev="Ceremony">
+            <label class="chk"><input type="checkbox" class="ev-check" value="Ceremony"><div><div class="chk-title">Wedding Ceremony</div><span class="chk-sub">Sun, 14 Feb · 11:00 AM · Royal Convention Centre</span></div></label>
+            <div class="ev-count" style="display:none"><span class="ev-count-lbl">HOW MANY JOINING?</span><div class="mini-counter"><button type="button" onclick="evCount(this,-1)" aria-label="Fewer">−</button><span class="mini-count">1</span><button type="button" onclick="evCount(this,1)" aria-label="More">+</button></div></div>
+          </div>
+          <div class="event-pick" data-ev="Reception">
+            <label class="chk"><input type="checkbox" class="ev-check" value="Reception"><div><div class="chk-title">Reception</div><span class="chk-sub">Sun, 14 Feb · 6:30 PM · Royal Convention Centre</span></div></label>
+            <div class="ev-count" style="display:none"><span class="ev-count-lbl">HOW MANY JOINING?</span><div class="mini-counter"><button type="button" onclick="evCount(this,-1)" aria-label="Fewer">−</button><span class="mini-count">1</span><button type="button" onclick="evCount(this,1)" aria-label="More">+</button></div></div>
+          </div>
+        </div>
+      </div>
+      <button class="submit-btn" id="submitBtn" onclick="submitRsvp()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+        <span>CONFIRM RSVP</span>
+      </button>
+    </div>
+    <div class="success" id="success">
+      <div class="check">✓</div>
+      <h3>Thank you!</h3>
+      <p id="successMsg">Your RSVP has been received with love.</p>
+    </div>
+    <div class="rsvp-existing" id="rsvpExisting">
+      <div class="ex-head">
+        <div class="ex-icon">✓</div>
+        <h3>Your RSVP</h3>
+        <div class="ex-sub" id="exSubMsg">You've already responded — here's what we have.</div>
+      </div>
+      <div class="ex-row"><div class="ex-lbl">ATTENDING</div><div class="ex-val" id="exAttending">—</div></div>
+      <div class="ex-row" id="exEventsRow"><div class="ex-lbl">EVENTS</div><div class="ex-tags" id="exEvents"></div></div>
+      <div class="ex-row" id="exMsgRow" style="display:none"><div class="ex-lbl">YOUR MESSAGE</div><div class="ex-val" id="exMsg"></div></div>
+      <div class="ex-row"><div class="ex-lbl">REPLIED ON</div><div class="ex-val" id="exTime">—</div></div>
+      <button class="ex-edit-btn" onclick="editRsvp()">CHANGE MY RESPONSE</button>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES WALL -->
+<section class="sec wishes" id="sec-wishes">
+  <div class="wrap reveal">
+    <span class="section-eyebrow">— LEAVE A NOTE —</span>
+    <h2 class="section-title">Wishes Wall</h2>
+    <p class="lede">Send the happy couple your love, advice or a favourite memory — every message will be treasured.</p>
+    <div class="wishes-grid">
+      <div class="wish-form">
+        <div class="wf-title">Write a wish</div>
+        <div class="wish-photo-row">
+          <div id="wishPhotoBtn" onclick="pickWishPhoto()" role="button" aria-label="Add your photo">📷</div>
+          <span>Add your photo <span style="opacity:.6">(optional)</span></span>
+        </div>
+        <input class="input" id="wisherName" placeholder="Your name" autocomplete="name"/>
+        <textarea id="wisherMsg" placeholder="Write a wish for Ethan &amp; Olivia…"></textarea>
+        <button class="wfl-submit" onclick="submitWish()">SEND WISH ✦</button>
+      </div>
+      <div id="wwall">
+        <div id="wgrid"></div>
+        <div id="loadmore-wrap"><button id="loadMoreBtn" onclick="loadMore()">LOAD MORE</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec contact" id="sec-contact">
+  <div class="wrap">
+    <span class="section-eyebrow">— GET IN TOUCH —</span>
+    <h3>Questions? We’re here to help.</h3>
+    <p>Reach out for directions, timings or anything else you need.</p>
+    <p class="demo-note">Demo placeholder numbers — not real contacts.</p>
+    <div class="contact-grid">
+      <div class="cgroup">— THE GROOM —</div>
+      <a class="cbtn cbtn-wa" href="https://wa.me/12025550147" target="_blank" rel="noopener">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg></span>
+        <span><span class="contact-person">Ethan Alexander</span>+1 (202) 555-0147 · DEMO</span>
+      </a>
+      <a class="cbtn cbtn-call" href="tel:+12025550147">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+        <span><span class="contact-person">Call Ethan</span>+1 (202) 555-0147 · DEMO</span>
+      </a>
+      <div class="cgroup">— THE BRIDE —</div>
+      <a class="cbtn cbtn-wa" href="https://wa.me/12025550186" target="_blank" rel="noopener">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.88 9.88 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg></span>
+        <span><span class="contact-person">Olivia Rose</span>+1 (202) 555-0186 · DEMO</span>
+      </a>
+      <a class="cbtn cbtn-call" href="tel:+12025550186">
+        <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+        <span><span class="contact-person">Call Olivia</span>+1 (202) 555-0186 · DEMO</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="kasavu"></div>
+  <div class="foot-mono" id="dashLongPress" title="">E &amp; O</div>
+  <div class="couple-initials">14 · 02 · 2027</div>
+  <div class="tagline">Thank you for being part of our story —<br>Ethan &amp; Olivia</div>
+
+  <!-- Save as PDF (symbol only) -->
+  <button id="pdfDownloadBtn" type="button" onclick="downloadInvitePDF()" aria-label="Download invitation as PDF" title="Save as PDF">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+  </button>
+
+  <div>
+    <button class="no-pdf admin-btn" onclick="enableEditMode()">ADMIN</button>
+    <button id="bgmSetBtn" class="no-pdf admin-btn" onclick="setBgmUpload()">♫ SET BGM</button>
+  </div>
+
+  <!-- Call-to-action: the last thing on the page -->
+  <div class="site-cta">
+    <p>Need an invitation website like this? <span class="nw">DM <a href="https://www.instagram.com/melcome.in/" target="_blank" rel="noopener noreferrer">@melcome.in</a></span></p>
+  </div>
+</footer>
+
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
