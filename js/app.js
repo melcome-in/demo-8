@@ -1236,20 +1236,11 @@
     }, {passive:true});
   })();
 
-// ── Dashboard access: long-press the footer "E & O" monogram ──
+// ── Hidden admin entry (no button for visitors) ──
+// Open the invitation with #admin at the end of the address (e.g. index.html#admin)
+// to get the PIN prompt. The RSVP dashboard is at dashboard.html.
 (function(){
-  const dg = document.getElementById('dashLongPress');
-  if(!dg) return;
-  let t = null, fired = false;
-  const start = () => { fired = false; t = setTimeout(() => { fired = true; window.location.href = 'dashboard.html'; }, 900); };
-  const cancel = () => { if(t){ clearTimeout(t); t = null; } };
-  dg.addEventListener('touchstart', start, {passive:true});
-  dg.addEventListener('touchend', cancel, {passive:true});
-  dg.addEventListener('touchmove', cancel, {passive:true});
-  dg.addEventListener('mousedown', start);
-  dg.addEventListener('mouseup', cancel);
-  dg.addEventListener('mouseleave', cancel);
-  dg.addEventListener('contextmenu', e => e.preventDefault());
-  // If the long-press fired, swallow the click
-  dg.addEventListener('click', e => { if(fired){ e.preventDefault(); fired = false; } });
+  function check(){ if(/^#admin$/i.test(location.hash)){ history.replaceState(null,'',location.pathname+location.search); setTimeout(enableEditMode, 300); } }
+  window.addEventListener('hashchange', check);
+  if(document.readyState === 'complete') check(); else window.addEventListener('load', check);
 })();

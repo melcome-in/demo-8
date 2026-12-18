@@ -22,8 +22,9 @@ text editing, music upload, wish deletion), Save as PDF, and the RSVP dashboard.
   under `demo-ethan-olivia/…` — a separate area, so no other invitation's data appears here.
 - **Music:** plays `assets/audio/demo-ambient.mp3` (synthesised, royalty-free) until a track is set with
   ADMIN → SET BGM.
-- **Admin PIN:** `2027EO` (ADMIN button in the footer). **Dashboard:** long-press the "E & O" monogram in
-  the footer, or open `dashboard.html`; password `ethanolivia2027`.
+- **Admin mode (hidden from visitors):** open the invitation with `#admin` at the end of the address
+  (e.g. `index.html#admin`), then enter PIN `2027EO`. **Dashboard:** open `dashboard.html` directly;
+  password `ethanolivia2027`.
 - **Photos:** dummy photos hotlinked from images.unsplash.com (free licence). Each can be replaced in admin mode.
 - **Calendar:** end times are not part of the demo details, so calendar entries default to one hour.
 
